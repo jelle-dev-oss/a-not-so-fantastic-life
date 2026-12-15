@@ -11,12 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::table('books', function (Blueprint $table) {
-        $table->string('title');
-        $table->string('author');
-        $table->string('isbn')->unique();
-        $table->integer('quantity')->default(1);
-    });
+        
+   
     }
 
     /**
@@ -24,8 +20,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('books', function (Blueprint $table) {
-            $table->dropColumn(['title', 'author', 'isbn', 'quantity']);
-        });
+        
     }
 };
