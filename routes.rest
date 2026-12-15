@@ -1,0 +1,65 @@
+
+@baseUrl = http://127.0.0.1:8000/api
+@token = 20|sbAKXX2CRMPpBIJm7iWJ2N0ARfJzl1zEsSX1354W0792452d
+@bookId = 1
+
+### 1. LOGIN - Get Authentication Token
+POST {{baseUrl}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "librarian@gmail.com",
+    "password": "Library123!"
+}
+
+### 2. GET AUTHENTICATED USER
+GET {{baseUrl}}/user
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 3. GET ALL BOOKS
+GET {{baseUrl}}/books
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 4. ADD NEW BOOK
+POST {{baseUrl}}/books
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupery",
+    "isbn": "9780156012195",
+    "quantity": 5
+}
+
+### 5. GET SINGLE BOOK
+GET {{baseUrl}}/books/{{bookId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 6. UPDATE BOOK
+PUT {{baseUrl}}/books/{{bookId}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "The Little Prince - Updated",
+    "author": "Antoine de Saint-Exupery",
+    "isbn": "9780156012195",
+    "quantity": 10
+}
+
+### 7. DELETE BOOK
+DELETE {{baseUrl}}/books/{{bookId}}
+Accept: application/json
+Authorization: Bearer {{token}}
+
+### 8. LOGOUT
+POST {{baseUrl}}/logout
+Accept: application/json
+Authorization: Bearer {{token}}
