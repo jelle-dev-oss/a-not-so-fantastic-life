@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, RefreshControl } from 'react-native';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 
 export default function BookListScreen({ navigation }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const { logout } = useContext(AuthContext);
 
-  const fetchBooks = async () => {
+  const fetchBooks = async (isRefreshing = false) => {
     try {
       const response = await api.get('/books');
       setBooks(response.data.data);
@@ -16,7 +17,13 @@ export default function BookListScreen({ navigation }) {
       Alert.alert('Error', 'Failed to fetch books. Ensure you have Librarian access.');
     } finally {
       setLoading(false);
+      if (isRefreshing) setRefreshing(false);
     }
+  };
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await fetchBooks(true);
   };
 
   useEffect(() => {
@@ -54,6 +61,14 @@ export default function BookListScreen({ navigation }) {
         data={books}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={{ paddingBottom: 80 }}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            colors={['#007AFF']}
+            tintColor="#007AFF"
+          />
+        }
         renderItem={({ item }) => (
           <View style={styles.bookCard}>
             <View style={styles.bookInfo}>
