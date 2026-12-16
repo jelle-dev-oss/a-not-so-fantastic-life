@@ -1,59 +1,309 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Library Management System
+### Laravel REST API + React Native Expo
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Description
 
-## About Laravel
+The Library Management System is a web-based application with a React Native Expo companion mobile application.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The system uses an existing Laravel backend that provides RESTful API endpoints for authentication and book management. The Expo mobile application connects directly to the Laravel API to allow the librarian to log in and manage library books.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Important:** The React Native application uses the existing Laravel backend and database. No separate backend is created.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technologies Used
 
-## Learning Laravel
+### Backend
+- Laravel 12
+- PHP
+- MySQL
+- Laravel Sanctum
+- RESTful API
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Mobile Application
+- React Native
+- Expo SDK 58
+- JavaScript
+- Axios
+- AsyncStorage
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Project Structure
 
-## Laravel Sponsors
+```text
+LibraryManagement/
+│
+├── app/                  # Laravel application
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── resources/
+├── routes/
+│   ├── api.php           # REST API routes
+│   └── web.php
+├── composer.json
+├── artisan
+│
+├── LibraryApp/           # React Native Expo application
+│   ├── app/
+│   ├── assets/
+│   ├── src/
+│   │   ├── context/
+│   │   ├── screens/
+│   │   └── services/
+│   ├── package.json
+│   ├── app.json
+│   └── eas.json
+│
+└── README.md
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Requirements
 
-### Premium Partners
+Install the following before running the project:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP 8.2 or compatible version
+- Composer
+- Node.js and npm
+- XAMPP (MySQL)
+- Visual Studio Code
+- Expo Go or a compatible Expo Development Build
+- Android phone or emulator
 
-## Contributing
+## Installation and Setup
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone the Repository
 
-## Code of Conduct
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Navigate to the project folder:
 
-## Security Vulnerabilities
+```bash
+cd LibraryManagement
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 2. Set Up Laravel Backend
 
-## License
+Install PHP dependencies:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+composer install
+```
+
+Create the environment file:
+
+```bash
+copy .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+Configure the database settings in `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database_name
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create the database using phpMyAdmin and configure the correct database name.
+
+Run migrations only when setting up a new, empty database:
+
+```bash
+php artisan migrate
+```
+
+**Note:** Do not use `php artisan migrate:fresh` on an existing database because it deletes existing tables and data.
+
+Start the Laravel development server:
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+The API will be available at:
+
+```text
+http://YOUR_LAPTOP_IP:8000/api
+```
+
+### 3. Set Up React Native Expo
+
+Open another terminal and navigate to the Expo project:
+
+```bash
+cd LibraryApp
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### 4. Configure Laravel API Connection
+
+Open:
+
+```text
+LibraryApp/src/services/api.js
+```
+
+Update the API base URL using your laptop's current IP address:
+
+```javascript
+const API_URL = 'http://YOUR_LAPTOP_IP:8000/api';
+```
+
+Example:
+
+```javascript
+const API_URL = 'http://192.168.1.20:8000/api';
+```
+
+**Important:**
+- Replace the example IP with the actual IPv4 address of the laptop.
+- The laptop and Android phone must be connected to a network that allows communication between devices.
+- If the network changes, check the laptop's new IP address and update the API URL.
+- Keep the Laravel server running while testing the mobile application.
+
+### 5. Run the Expo Application
+
+For an installed custom development build:
+
+```bash
+npx expo start --dev-client
+```
+
+Open the installed LibraryApp development build on your Android phone and connect it to the development server.
+
+For a new development build, use:
+
+```bash
+eas build --profile development --platform android
+```
+
+## API Documentation
+
+All API endpoints use the existing Laravel backend.
+
+### Authentication Endpoints
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/api/login` | Authenticate librarian | No |
+| POST | `/api/logout` | Log out librarian | Bearer Token |
+| GET | `/api/user` | Get authenticated user | Bearer Token |
+
+### Book Management Endpoints
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| GET | `/api/books` | Retrieve all books | Librarian |
+| POST | `/api/books` | Add a book | Librarian |
+| GET | `/api/books/{id}` | Retrieve a specific book | Librarian |
+| PUT | `/api/books/{id}` | Update a book | Librarian |
+| DELETE | `/api/books/{id}` | Delete a book | Librarian |
+
+### Required Headers
+
+For authenticated requests:
+
+```http
+Accept: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+For requests with JSON data:
+
+```http
+Content-Type: application/json
+```
+
+### Login Request Example
+
+**POST** `/api/login`
+
+```json
+{
+  "email": "librarian@example.com",
+  "password": "your_password"
+}
+```
+
+The API returns an authentication token and user information after successful login.
+
+### Add Book Request Example
+
+**POST** `/api/books`
+
+```json
+{
+  "title": "Sample Book",
+  "author": "Sample Author",
+  "isbn": "1234567890",
+  "quantity": 5
+}
+```
+
+The request must include a valid librarian bearer token.
+
+## Authentication and Authorization
+
+The system uses Laravel Sanctum for API token authentication.
+
+- The librarian logs in using an existing Laravel account.
+- Laravel validates the login credentials.
+- Upon successful authentication, Laravel generates an access token.
+- The Expo application stores the token using AsyncStorage.
+- The token is included in protected API requests.
+- Only users with the librarian role can access book management endpoints.
+
+## Troubleshooting
+
+### Network Error
+
+If the Expo application displays a Network Error:
+
+1. Check if the Laravel server is running.
+2. Verify the laptop's current IPv4 address.
+3. Update the API URL in `src/services/api.js`.
+4. Check if the phone can access the Laravel server through its browser.
+5. Check Windows Firewall and network settings.
+
+### 401 Unauthorized
+
+Check the login credentials and verify that the API token is valid.
+
+### 403 Forbidden
+
+Check whether the authenticated account has the required librarian role.
+
+### Expo Development Server Cannot Connect
+
+Make sure the development build is installed and the phone can communicate with the laptop running the Expo development server.
+
+## Development Notes
+
+- The Laravel project remains the main backend.
+- The existing MySQL database is shared by the web and mobile applications.
+- The Expo application communicates with Laravel through RESTful API requests.
+- API requests and responses use JSON.
+- Laravel Sanctum handles API authentication.
+- The application is intended for librarian book management.
+
+## Authors
+
+Developed as part of the ITM 112 project requirements.
+
+**Project:** Library Management System  
+**Backend:** Laravel  
+**Mobile Application:** React Native Expo
